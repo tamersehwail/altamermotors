@@ -261,8 +261,18 @@ function scrollCar(dir){const el=$('carousel'),w=el.firstElementChild?.getBoundi
 $('cprev').onclick=()=>scrollCar(1);$('cnext').onclick=()=>scrollCar(-1);
 ['q','fmake','fsort','fstat'].forEach(i=>$(i).addEventListener('input',render));
 
+// عدّاد الزيارات: مرة لكل زائر في الجلسة، ولا يُحسب جهاز الإدارة
+const counted=new Set();
+function countVisit(key){
+  if(location.hostname!=='tamersehwail.github.io'||counted.has(key))return;
+  counted.add(key);
+  try{if(localStorage.getItem('tm_gTok')||sessionStorage.getItem('v_'+key))return;sessionStorage.setItem('v_'+key,'1')}catch{}
+  fetch('https://abacus.jasoncameron.dev/hit/tamersehwail-altamermotors/'+encodeURIComponent(key),{keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{});
+}
+countVisit('site');
 function showCar(id){
   const c=cars.find(x=>x.id===id);if(!c){closeCar();return;}
+  countVisit('car-'+c.id);
   const ph=(c.photos||[]).map(safeSrc).filter(Boolean);
   const rows=[['سنة الصنع',c.year],['العداد',c.km!==''&&c.km!=null?fmt(c.km)+' كم':''],['ناقل الحركة',c.gear],['الوقود',c.fuel],['المحرك (سي سي)',c.engine],['اللون',c.color],['نوع الهيكل',c.body],['الملكية',c.owners]].filter(r=>r[1]!==''&&r[1]!=null);
   const link=location.href.split('#')[0]+'#car-'+c.id;

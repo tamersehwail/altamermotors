@@ -37,6 +37,8 @@ textarea{min-height:80px}
 #msg{position:fixed;bottom:16px;left:50%;translate:-50% 0;background:#111;color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:9;max-width:90vw}
 .note{font-size:14px;color:var(--mut)}
 .hide{display:none}
+.vtot{font-size:40px;font-weight:800;line-height:1.3}
+.vis{display:inline-block;margin-top:4px;font-weight:700;font-size:15px}
 details summary{cursor:pointer;font-weight:700}
 code{direction:ltr;unicode-bidi:embed}
 </style>
@@ -61,6 +63,11 @@ code{direction:ltr;unicode-bidi:embed}
 </div>
 
 <div id="app" class="hide">
+<div class="box">
+  <div class="row"><h2 style="margin:0">زيارات الموقع</h2><button class="btn" id="vref" style="margin-inline-start:auto">تحديث الأرقام</button></div>
+  <div class="vtot" id="vtot">…</div>
+  <p class="note" style="margin:0" id="vnote">كل زائر بينحسب مرة وحدة بكل جلسة تصفح. زياراتك من هذا الجهاز ما بتنحسب.</p>
+</div>
 <div class="box">
   <div class="row"><h2 style="margin:0" id="ftitle">إضافة سيارة جديدة</h2><button class="btn" id="newcar" style="margin-inline-start:auto">+ سيارة جديدة</button></div>
   <form id="form" style="margin-top:12px">
@@ -146,7 +153,7 @@ $('connect').onclick=async()=>{
     const c=await getFile('data/cars.json');cars=c?JSON.parse(c):[];
     const s=await getFile('data/site.json');site=s?JSON.parse(s):{};
     $('cstat').textContent='متصل ✓';$('app').classList.remove('hide');
-    fillSite();renderList();
+    fillSite();renderList();loadVisits();
   }catch(e){$('cstat').textContent='فشل الاتصال: تأكد من البيانات والمفتاح ('+e.message+')'}
 };
 if($('gUser').value&&$('gTok').value)$('connect').click();
@@ -161,10 +168,31 @@ const base=()=>{let u=$('sUrl').value.trim()||site.url||'';if(u&&!u.endsWith('/'
 const title=c=>[c.make,c.model,c.year].filter(Boolean).join(' ');
 const fmt=n=>Number(n||0).toLocaleString('en-US');
 
+// أرقام الزيارات: undefined = قيد التحميل، null = تعذر التحميل
+let visits={};
+const vis=k=>visits[k]===undefined?'…':visits[k]===null?'—':fmt(visits[k]);
+async function getVisits(k){
+  try{const r=await fetch('https://abacus.jasoncameron.dev/get/tamersehwail-altamermotors/'+encodeURIComponent(k),{cache:'no-store'});
+    if(r.status===404)return 0;if(!r.ok)return null;const v=(await r.json()).value;return Number.isFinite(v)?v:null}catch{return null}
+}
+let vbusy=false;
+async function loadVisits(){
+  if(vbusy)return;vbusy=true;$('vref').disabled=true;
+  const keys=['site',...cars.map(c=>'car-'+c.id)];
+  // الخدمة تسمح بـ 30 طلب كل 10 ثواني
+  for(let i=0;i<keys.length;i+=25){
+    if(i)await new Promise(r=>setTimeout(r,10500));
+    await Promise.all(keys.slice(i,i+25).map(async k=>{visits[k]=await getVisits(k)}));
+    $('vtot').textContent=vis('site');renderList();
+  }
+  if(visits.site===null)msg('تعذر تحميل أرقام الزيارات، جرّب بعد شوي');
+  vbusy=false;$('vref').disabled=false;
+}
+$('vref').onclick=loadVisits;
 function renderList(){
   const l=[...cars].sort((a,b)=>String(b.date).localeCompare(a.date));
   $('cnt').textContent=cars.filter(c=>c.status!=='sold').length+' متوفرة من '+cars.length;
-  $('list').innerHTML=l.map(c=>`<div class="it"><img src="${esc(photoUrl(c.photos?.[0]))}" alt=""><div><b>${esc(title(c))}</b><br><small>${esc(fmt(c.price))} ₪ · ${c.status==='sold'?'مباعة':'متوفرة'}${c.featured?' · مميزة':''}</small></div>
+  $('list').innerHTML=l.map(c=>`<div class="it"><img src="${esc(photoUrl(c.photos?.[0]))}" alt=""><div><b>${esc(title(c))}</b><br><small>${esc(fmt(c.price))} ₪ · ${c.status==='sold'?'مباعة':'متوفرة'}${c.featured?' · مميزة':''}</small><br><span class="vis">👁 ${vis('car-'+c.id)} زيارة</span></div>
   <div class="row"><button class="btn" data-a="edit" data-id="${esc(c.id)}">تعديل</button><button class="btn" data-a="sold" data-id="${esc(c.id)}">${c.status==='sold'?'إرجاع متوفرة':'تم البيع'}</button><button class="btn" data-a="del" data-id="${esc(c.id)}">حذف</button></div></div>`).join('')||'<p class="note">لا توجد سيارات بعد.</p>';
 }
 const photoUrl=p=>!p?'':/^https:\/\//.test(p)?p:(base()?base()+p:`https://raw.githubusercontent.com/${$('gUser').value.trim()}/${$('gRepo').value.trim()}/main/${p}`);
