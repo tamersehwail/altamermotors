@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التامر موتورز</title>
+<meta name="claude:search" content="موقع معرض سيارات يعرض السيارات المتوفرة بصور تتقلب جانبياً مثل إعلانات فيسبوك الدوّارة، مع صفحة لكل سيارة فيها معرض صور ومواصفات وزر واتساب. واجهة عربية بخلفية حمراء داكنة وبطاقات بيضاء. يشبه مواقع معارض ووكالات السيارات.">
+<meta property="og:title" content="التامر موتورز - معرض سيارات">
+<meta property="og:description" content="تصفح السيارات المتوفرة في معرض التامر موتورز مع الصور والمواصفات والأسعار.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tamersehwail.github.io/altamermotors/images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f1,#121214);--card:light-dark(#fff,#1c1c20);--ink:light-dark(#141416,#f1f1f3);--mut:light-dark(#5d5d66,#a4a4ad);--line:light-dark(#e3e1dd,#2c2c32);--red:#c9962e;--red2:#8a6416;--gold:#e8c063;--goldg:linear-gradient(135deg,#f6e3a1,#d4a63a 45%,#8a6416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:#000;border-bottom:1px solid #5a4514;color:#fff;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px}
+.logo img{height:46px;width:auto;display:block}
+nav{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600}
+nav a:hover{background:#ffffff1a}
+.fbbtn{display:inline-flex;align-items:center;gap:8px;background:#1877f2;color:#fff;text-decoration:none;border-radius:8px;padding:10px 14px;font-weight:700}
+.fbbtn svg{width:18px;height:18px;fill:#fff}
+.hero{background:#0b0b0c;color:#fff;padding:20px 0 44px;background-image:radial-gradient(ellipse at 50% 0,#3a2c10 0,transparent 60%);border-bottom:2px solid #8a6416}
+.brand{display:block;width:min(100%,860px);margin:0 auto 8px;border-radius:6px}
+.hero h1,.hero p{text-align:center}
+.hero h1{background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 6px;font-weight:800}
+.hero p{margin:0 0 22px;font-size:18px;opacity:.92}
+.rowhead{display:flex;align-items:end;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.rowhead h2{margin:0;font-size:24px}
+.arrows{margin-inline-start:auto;display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:var(--goldg);color:#1a1405;font-size:22px;box-shadow:0 2px 8px #0003}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;scrollbar-width:thin}
+.car>a{flex:0 0 min(78%,330px);scroll-snap-align:start;background:#17171a;color:#f1f1f3;border-radius:12px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;border:1px solid #5a4514}
+.car .price{color:#e8c063}.car .go{background:var(--goldg);color:#1a1405}
+.ph{aspect-ratio:4/3;background:#ddd center/cover no-repeat;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--goldg);color:#1a1405;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px}
+.tag.sold{background:#222}
+.cb{padding:12px 14px;display:flex;align-items:center;gap:10px;margin-top:auto}
+.cb h3{margin:0;font-size:17px;line-height:1.3}
+.cb small{color:var(--mut);display:block}
+.go{margin-inline-start:auto;background:light-dark(#eceae6,#2b2b31);border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.price{color:#a87a1c;font-weight:800;font-size:18px}
+:root[data-theme=dark] .price{color:#e8c063}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:#e8c063}}
+main section{padding:36px 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters input,.filters select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+.filters input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.grid>a{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .15s}
+.grid>a:hover{transform:translateY(-3px)}
+.specs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px;font-size:13px;color:var(--mut)}
+.specs span{background:light-dark(#f1efeb,#26262b);border-radius:6px;padding:2px 8px}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.contact{background:#0b0b0c;color:#fff;border-top:2px solid #8a6416}
+.contact h2{color:#e8c063}
+.contact .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.contact h2{margin:0 0 6px;font-size:26px}
+.cbox{background:#1c1c20;border-radius:12px;padding:18px}
+.cbox b{display:block;font-size:20px;direction:ltr;text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:8px;border:0;text-decoration:none;font-weight:700}
+.wa{background:#1fa855;color:#fff}
+footer{background:#000;color:#999;text-align:center;padding:16px;font-size:14px}
+/* car page */
+#detail{position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto;display:none}
+#detail.on{display:block}
+.dtop{background:#0f0f11;color:#fff;position:sticky;top:0;z-index:2}
+.dtop .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.back{background:#ffffff1a;color:#fff;border:0;border-radius:8px;padding:10px 14px;min-height:44px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:20px 0 40px}
+@media(max-width:800px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.gal{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;background:#000;scrollbar-width:none}
+.slides img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:contain;scroll-snap-align:start}
+.gal .nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:#fffe;color:#111;font-size:22px;box-shadow:0 2px 8px #0004}
+.gal .prev{right:10px}.gal .next{left:10px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
+.thumbs button{flex:0 0 84px;height:64px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none}
+.thumbs button.on{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.15}
+.info .price{font-size:30px;margin:6px 0 14px;display:block}
+.tbl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.tbl div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.tbl small{display:block;color:var(--mut);font-size:13px}
+.tbl b{font-size:16px}
+.feat{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.feat li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mut)}
+.admb{background:var(--goldg);color:#1a1405;border:0;border-radius:8px;padding:10px 14px;font-weight:800;min-height:44px}
+#admin{position:fixed;inset:0;background:var(--bg);z-index:40;overflow-y:auto;display:none}
+#admin.on{display:block}
+.abox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.abox h2{margin:0 0 10px;font-size:20px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.fg label,.al{display:block;font-size:14px;color:var(--mut)}
+#admin input,#admin select,#admin textarea{font:inherit;font-size:16px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+#admin textarea{min-height:80px}
+.pri{background:var(--goldg);color:#1a1405}
+.alist{display:grid;gap:8px}
+.ait{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px}
+.ait img{width:90px;height:68px;object-fit:cover;border-radius:6px;background:#ccc}
+.ait small{color:var(--mut)}
+@media(max-width:600px){.logo img{height:34px}}
+@media(max-width:600px){.ait{grid-template-columns:70px minmax(0,1fr)}.ait img{width:70px;height:54px}.ait .acts{grid-column:1/-1;margin:0}}
+.phs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.phs div{position:relative;width:110px;height:82px;border-radius:8px;overflow:hidden;border:2px solid var(--line)}
+.phs div:first-child{border-color:var(--gold)}
+.phs img{width:100%;height:100%;object-fit:cover}
+.phs button{position:absolute;top:2px;left:2px;width:30px;height:30px;border-radius:50%;border:0;background:#000b;color:#fff}
+.phs button.l{left:auto;right:2px}
+#toast{position:fixed;bottom:16px;left:50%;translate:-50% 0;background:#111;color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:60;max-width:90vw}
+.demo{display:inline-block;background:#0003;border-radius:6px;padding:2px 10px;font-size:13px;margin-inline-start:8px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#" aria-label="التامر موتورز"><img src="images/logo.jpg" alt="شركة التامر موتورز لتجارة السيارات"><span id="sname" hidden>التامر موتورز</span></a>
+  <nav><a href="#cars">السيارات</a><a href="#contact">تواصل معنا</a></nav>
+  <button class="admb" id="admbtn" hidden>⚙ إدارة السيارات</button>
+  <button class="admb" id="instbtn" hidden>🖥 تثبيت على سطح المكتب</button>
+  <a class="fbbtn" id="fbtop" href="https://www.facebook.com/altamermotors" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z"/></svg>صفحتنا على فيسبوك</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <img class="brand" src="images/logo.jpg" alt="">
+  <h1>سيارتك القادمة موجودة عندنا</h1>
+  <p id="tagline">معرض سيارات مستعملة وجديدة، فحص كامل وأسعار واضحة.</p>
+  <div class="rowhead"><h2>أحدث السيارات<span class="demo" id="demo" hidden>سيارات تجريبية</span></h2><div class="arrows"><button id="cprev" aria-label="السابق">›</button><button id="cnext" aria-label="التالي">‹</button></div></div>
+  <div class="car" id="carousel"><div class="empty" style="color:#fff">جاري تحميل السيارات…</div></div>
+</div></div>
+
+<main>
+<section id="cars"><div class="wrap">
+  <div class="rowhead"><h2>كل السيارات</h2><span class="note" id="count"></span></div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="ابحث: ماركة، موديل، لون…" aria-label="بحث">
+    <select id="fmake" aria-label="الماركة"><option value="">كل الماركات</option></select>
+    <select id="fsort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option><option value="year">سنة الصنع</option></select>
+    <select id="fstat" aria-label="الحالة"><option value="available">المتوفرة</option><option value="">الكل مع المباعة</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div><h2>تواصل معنا</h2><p>زورونا في المعرض أو راسلونا على واتساب وفيسبوك.</p></div>
+  <div class="cbox"><small>هاتف وواتساب</small><b id="phone">0595911300</b><b id="phone2"></b><p><a class="btn wa" id="wabtn" href="https://wa.me/972595911300" target="_blank" rel="noopener">راسلنا على واتساب</a></p></div>
+  <div class="cbox"><small>فيسبوك</small><p><a class="fbbtn" id="fbbot" href="https://www.facebook.com/altamermotors" target="_blank" rel="noopener">facebook.com/altamermotors</a></p><small id="addr"></small></div>
+</div></section>
+</main>
+<footer>© <span id="yr"></span> التامر موتورز · <a href="admin.html" style="color:#8a6416">إدارة</a></footer>
+
+<div id="detail" role="dialog" aria-modal="true" aria-label="تفاصيل السيارة">
+  <div class="dtop"><div class="wrap"><button class="back" id="back">→ رجوع للسيارات</button><strong id="dname"></strong></div></div>
+  <div class="wrap dgrid" id="dbody"></div>
+</div>
+
+<div id="admin" role="dialog" aria-modal="true" aria-label="إدارة السيارات">
+  <div class="dtop"><div class="wrap"><button class="back" id="aclose">→ رجوع للموقع</button><strong>إدارة السيارات</strong></div></div>
+  <div class="wrap">
+  <div class="abox">
+    <div class="acts" style="margin:0 0 10px;align-items:center"><h2 style="margin:0" id="ftitle">إضافة سيارة جديدة</h2><button class="btn ghost" id="newcar" style="margin-inline-start:auto">+ سيارة جديدة</button></div>
+    <form id="cform">
+    <div class="fg">
+      <div><label for="f_make">الماركة</label><input id="f_make" list="makes" required></div>
+      <div><label for="f_model">الموديل</label><input id="f_model" required></div>
+      <div><label for="f_year">سنة الصنع</label><input id="f_year" type="number" inputmode="numeric"></div>
+      <div><label for="f_price">السعر (₪)</label><input id="f_price" type="number" inputmode="numeric"></div>
+      <div><label for="f_km">العداد (كم)</label><input id="f_km" type="number" inputmode="numeric"></div>
+      <div><label for="f_gear">ناقل الحركة</label><select id="f_gear"><option>أوتوماتيك</option><option>عادي (يدوي)</option><option>تيبترونيك</option></select></div>
+      <div><label for="f_fuel">الوقود</label><select id="f_fuel"><option>بنزين</option><option>ديزل</option><option>هايبرد</option><option>كهرباء</option><option>غاز</option></select></div>
+      <div><label for="f_engine">المحرك (سي سي)</label><input id="f_engine" inputmode="numeric"></div>
+      <div><label for="f_color">اللون</label><input id="f_color"></div>
+      <div><label for="f_body">نوع الهيكل</label><select id="f_body"><option>سيدان</option><option>جيب</option><option>هاتشباك</option><option>بيك أب</option><option>فان</option><option>كوبيه</option><option>ستيشن</option></select></div>
+      <div><label for="f_owners">الملكية</label><select id="f_owners"><option>يد أولى</option><option>يد ثانية</option><option>يد ثالثة فأكثر</option><option>زيرو</option></select></div>
+      <div><label for="f_status">الحالة</label><select id="f_status"><option value="available">متوفرة</option><option value="sold">مباعة</option></select></div>
+    </div>
+    <div style="margin-top:10px"><label class="al" for="f_features">الإضافات (افصل بينها بفاصلة)</label><input id="f_features" placeholder="فتحة سقف، فرش جلد، كاميرا خلفية"></div>
+    <div style="margin-top:10px"><label class="al" for="f_desc">وصف</label><textarea id="f_desc"></textarea></div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input id="f_featured" type="checkbox" style="width:22px;min-height:22px"> سيارة مميزة (تظهر أولاً)</label>
+    <div style="margin-top:10px"><label class="al" for="f_files">الصور: اختر صورة أو أكثر. الصورة ذات الإطار الأحمر هي الغلاف، واضغط ★ لتجعل أي صورة غلافاً.</label><input id="f_files" type="file" accept="image/*" multiple></div>
+    <div class="phs" id="phs"></div>
+    <div class="acts"><button class="btn pri" type="submit" id="fsave">حفظ السيارة</button><button class="btn ghost" type="button" id="fcancel">إلغاء</button></div>
+    </form>
+    <datalist id="makes"><option>تويوتا</option><option>هيونداي</option><option>كيا</option><option>مرسيدس</option><option>بي ام دبليو</option><option>فولكس فاجن</option><option>سكودا</option><option>أودي</option><option>شيفروليه</option><option>فورد</option><option>نيسان</option><option>ميتسوبيشي</option><option>مازدا</option><option>سيات</option><option>رينو</option><option>بيجو</option><option>هوندا</option></datalist>
+  </div>
+  <div class="abox"><h2>السيارات <small class="note" id="acnt"></small></h2><div class="alist" id="alist"></div></div>
+  <div class="abox"><h2>بيانات المعرض</h2>
+    <div class="fg">
+      <div><label for="s_name">اسم المعرض</label><input id="s_name"></div>
+      <div><label for="s_phone">الهاتف</label><input id="s_phone" dir="ltr"></div>
+      <div><label for="s_phone2">هاتف ثاني</label><input id="s_phone2" dir="ltr"></div>
+      <div><label for="s_wa">واتساب (972… بدون +)</label><input id="s_wa" dir="ltr"></div>
+      <div><label for="s_fb">رابط صفحة فيسبوك</label><input id="s_fb" dir="ltr"></div>
+      <div><label for="s_addr">العنوان</label><input id="s_addr"></div>
+    </div>
+    <div style="margin-top:10px"><label class="al" for="s_tag">جملة تعريفية</label><input id="s_tag"></div>
+    <div class="acts"><button class="btn pri" id="ssave">حفظ البيانات</button></div>
+  </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeSrc=p=>/^(https:\/\/|images\/|\/_blob\/)[^"'<>\s]*$/.test(p)?p:'';
+let samples=[],canEdit=false,demo=true,openAdmin=()=>{},editCar=()=>{};
+let cars=[],site={currency:'₪',phone:'0595911300',whatsapp:'972595911300',facebook:'https://www.facebook.com/altamermotors'};
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const priceTxt=c=>c.price?fmt(c.price)+' '+(site.currency||'₪'):'السعر عند الاتصال';
+const title=c=>[c.make,c.model,c.year].filter(Boolean).join(' ');
+const img=c=>safeSrc((c.photos||[])[0]||'');
+$('yr').textContent=new Date().getFullYear();
+
+function card(c,big){
+  const sold=c.status==='sold';
+  const tag=sold?'<span class="tag sold">مباعة</span>':(c.featured?'<span class="tag">مميزة</span>':'');
+  const specs=big?'':`<div class="specs">${[c.km!=null&&c.km!==''?fmt(c.km)+' كم':'',c.gear,c.fuel,c.color].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('')}</div>`;
+  return `<a href="#car-${esc(c.id)}"><div class="ph">${img(c)?`<img src="${img(c)}" alt="${esc(title(c))}" loading="lazy">`:''}${tag}</div>
+  <div class="cb"><div><h3>${esc(title(c))}</h3><small class="price">${esc(priceTxt(c))}</small></div><span class="go">${big?'شاهد السيارة':'التفاصيل'}</span></div>${specs}</a>`;
+}
+function render(){
+  const avail=cars.filter(c=>c.status!=='sold');
+  const feat=[...avail].sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)||String(b.date).localeCompare(a.date));
+  $('carousel').innerHTML=feat.length?feat.map(c=>card(c,true)).join(''):'<div class="empty" style="color:#fff">لا توجد سيارات بعد.</div>';
+  const q=$('q').value.trim().toLowerCase(),mk=$('fmake').value,st=$('fstat').value,so=$('fsort').value;
+  let list=cars.filter(c=>(!st||c.status!=='sold')&&(!mk||c.make===mk)&&(!q||[c.make,c.model,c.year,c.color,c.body,c.fuel,c.desc].join(' ').toLowerCase().includes(q)));
+  list.sort(so==='low'?(a,b)=>(a.price||0)-(b.price||0):so==='high'?(a,b)=>(b.price||0)-(a.price||0):so==='year'?(a,b)=>(b.year||0)-(a.year||0):(a,b)=>(a.status==='sold')-(b.status==='sold')||String(b.date).localeCompare(a.date));
+  $('grid').innerHTML=list.length?list.map(c=>card(c,false)).join(''):'<div class="empty">لا توجد سيارات مطابقة.</div>';
+  $('count').textContent=avail.length+' سيارة متوفرة';
+}
+function fillMakes(){
+  const ms=[...new Set(cars.map(c=>c.make).filter(Boolean))].sort();
+  $('fmake').innerHTML='<option value="">كل الماركات</option>'+ms.map(m=>`<option>${esc(m)}</option>`).join('');
+}
+function scrollCar(dir){const el=$('carousel'),w=el.firstElementChild?.getBoundingClientRect().width||300;el.scrollBy({left:dir*(w+14),behavior:'smooth'});}
+$('cprev').onclick=()=>scrollCar(1);$('cnext').onclick=()=>scrollCar(-1);
+['q','fmake','fsort','fstat'].forEach(i=>$(i).addEventListener('input',render));
+
+function showCar(id){
+  const c=cars.find(x=>x.id===id);if(!c){closeCar();return;}
+  const ph=(c.photos||[]).map(safeSrc).filter(Boolean);
+  const rows=[['سنة الصنع',c.year],['العداد',c.km!==''&&c.km!=null?fmt(c.km)+' كم':''],['ناقل الحركة',c.gear],['الوقود',c.fuel],['المحرك (سي سي)',c.engine],['اللون',c.color],['نوع الهيكل',c.body],['الملكية',c.owners]].filter(r=>r[1]!==''&&r[1]!=null);
+  const link=location.href.split('#')[0]+'#car-'+c.id;
+  const msg=encodeURIComponent('مرحبا، بستفسر عن '+title(c)+' '+link);
+  $('dname').textContent=title(c);
+  $('dbody').innerHTML=`<div class="gal"><div class="slides" id="slides">${ph.map((p,i)=>`<img src="${p}" alt="${esc(title(c))} صورة ${i+1}">`).join('')||'<div class="empty">لا توجد صور</div>'}</div>
+   ${ph.length>1?'<button class="nav prev" id="gprev" aria-label="الصورة السابقة">›</button><button class="nav next" id="gnext" aria-label="الصورة التالية">‹</button>':''}
+   <div class="thumbs" id="thumbs">${ph.length>1?ph.map((p,i)=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="صورة ${i+1}"><img src="${p}" alt=""></button>`).join(''):''}</div></div>
+   <div class="info"><h1>${esc(title(c))}</h1>${c.status==='sold'?'<span class="tag sold" style="position:static">مباعة</span>':''}<span class="price">${esc(priceTxt(c))}</span>
+   <div class="tbl">${rows.map(r=>`<div><small>${esc(r[0])}</small><b>${esc(r[1])}</b></div>`).join('')}</div>
+   ${c.desc?`<p>${esc(c.desc)}</p>`:''}
+   ${(c.features||[]).length?`<ul class="feat">${c.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+   <div class="acts"><a class="btn wa" href="https://wa.me/${esc(site.whatsapp)}?text=${msg}" target="_blank" rel="noopener">اسأل عن السيارة على واتساب</a>
+   <a class="btn fbbtn" href="${esc(site.facebook)}" target="_blank" rel="noopener">راسلنا على فيسبوك</a>
+   <button class="btn ghost" id="copy">نسخ رابط السيارة</button>${canEdit?'<button class="btn admb" id="dedit">تعديل هذه السيارة</button>':''}</div>
+   <p class="note">اتصال: <span dir="ltr">${esc(site.phone)}</span></p></div>`;
+  $('detail').classList.add('on');$('detail').scrollTop=0;document.body.style.overflow='hidden';
+  const sl=$('slides'),go=i=>{sl.children[i]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+  let cur=0;const n=ph.length;
+  const mark=()=>{const w=sl.clientWidth||1;cur=Math.round(Math.abs(sl.scrollLeft)/w);document.querySelectorAll('#thumbs button').forEach((b,i)=>b.classList.toggle('on',i===cur));};
+  sl.addEventListener('scroll',()=>requestAnimationFrame(mark));
+  $('gprev')?.addEventListener('click',()=>go((cur-1+n)%n));
+  $('gnext')?.addEventListener('click',()=>go((cur+1)%n));
+  $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+  $('dedit')?.addEventListener('click',()=>{openAdmin();editCar(c)});
+  $('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(link);e.target.textContent='تم النسخ ✓'}catch{e.target.textContent=link}});
+}
+function closeCar(){$('detail').classList.remove('on');document.body.style.overflow='';}
+$('back').onclick=()=>{if(location.hash.startsWith('#car-'))location.hash='cars';closeCar();};
+addEventListener('keydown',e=>{
+  if(!$('detail').classList.contains('on'))return;
+  if(e.key==='Escape')$('back').click();
+  if(e.key==='ArrowLeft')$('gnext')?.click();
+  if(e.key==='ArrowRight')$('gprev')?.click();
+});
+function route(){if($('admin').classList.contains('on'))return;const h=location.hash.slice(1);if(h.startsWith('car-'))showCar(h.slice(4));else closeCar();}
+addEventListener('hashchange',route);
+
+addEventListener('claude:export',e=>e.detail.setRows('#grid',cars.map(c=>({'السيارة':title(c),'السعر':priceTxt(c),'العداد':c.km,'الحالة':c.status==='sold'?'مباعة':'متوفرة'}))));
+
+function applySite(){
+  if(site.name){$('sname').textContent=site.name;document.title=site.name;}
+  if(site.tagline)$('tagline').textContent=site.tagline;
+  $('phone').textContent=site.phone||'';$('phone2').textContent=site.phone2||'';
+  $('wabtn').href='https://wa.me/'+encodeURIComponent(site.whatsapp||'');
+  if(/^https:\/\//.test(site.facebook||''))['fbtop','fbbot'].forEach(i=>$(i).href=site.facebook);
+  $('addr').textContent=site.address||'';
+}
+const toast=(t,ms=3500)=>{const m=$('toast');m.textContent=t;m.style.display='block';clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>m.style.display='none',ms)};
+async function initCloud(){
+  const use=window.claude?.use;if(!use)return;
+  const db=await use('db');if(!db)return;
+  db.collection('cars').onSnapshot(snap=>{
+    if(snap.docs.length){cars=snap.docs.map(d=>({...d.data(),id:d.id}));demo=false}
+    else if(!snap.metadata?.fromCache){demo=true;cars=samples}
+    $('demo').hidden=!demo;
+    fillMakes();render();if($('detail').classList.contains('on'))route();adminList();
+  },()=>{});
+  db.doc('settings/site').onSnapshot(sn=>{if(sn.exists){site={...site,...sn.data()};applySite();fillSiteForm()}},()=>{});
+  const assets=await use('assets');if(!assets)return;
+  canEdit=true;$('admbtn').hidden=false;
+  const F=['make','model','year','price','km','gear','fuel','engine','color','body','owners','status','desc'];
+  let editing=null,photos=[],busy=false;
+  openAdmin=()=>{$('admin').classList.add('on');$('detail').classList.remove('on');document.body.style.overflow='hidden';adminList();fillSiteForm()};
+  const closeAdmin=()=>{$('admin').classList.remove('on');document.body.style.overflow='';route()};
+  $('admbtn').onclick=openAdmin;$('aclose').onclick=closeAdmin;
+  const draw=()=>{$('phs').innerHTML=photos.map((p,i)=>`<div><img src="${esc(p.src)}" alt="صورة ${i+1}"><button type="button" data-x="${i}" aria-label="حذف الصورة">×</button>${i?`<button type="button" class="l" data-f="${i}" aria-label="اجعلها الغلاف">★</button>`:''}</div>`).join('')};
+  const clear=()=>{editing=null;photos=[];$('cform').reset();$('ftitle').textContent='إضافة سيارة جديدة';draw()};
+  editCar=c=>{if(demo){toast('هذه سيارة تجريبية، أضف سياراتك الحقيقية وستختفي التجريبية تلقائياً');return}
+    editing=c.id;F.forEach(k=>$('f_'+k).value=c[k]??'');$('f_features').value=(c.features||[]).join('، ');$('f_featured').checked=!!c.featured;
+    photos=(c.photos||[]).map((u,i)=>({url:u,id:(c.photoIds||[])[i],src:safeSrc(u)}));$('ftitle').textContent='تعديل: '+title(c);draw();$('cform').scrollIntoView({behavior:'smooth'})};
+  $('newcar').onclick=$('fcancel').onclick=clear;
+  $('phs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)photos.splice(+b.dataset.x,1);else{const[p]=photos.splice(+b.dataset.f,1);photos.unshift(p)}draw()};
+  const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=rej;im.src=u});
+  $('f_files').onchange=async e=>{for(const f of e.target.files){try{const b=await shrink(f);photos.push({blob:b,src:URL.createObjectURL(b)})}catch{toast('تعذر قراءة الصورة: '+f.name)}}e.target.value='';draw()};
+  $('cform').onsubmit=async e=>{
+    e.preventDefault();if(busy)return;busy=true;$('fsave').disabled=true;
+    try{
+      const id=editing||('c'+Date.now().toString(36));
+      const old=demo?{}:(cars.find(c=>c.id===id)||{});
+      let n=0;
+      for(const p of photos){if(p.url)continue;n++;toast('جاري رفع الصورة '+n+'…',0);const r=await assets.upload(p.blob);p.id=r.id;p.url='/_blob/'+r.id}
+      const c={...old,date:old.date||new Date().toLocaleDateString('en-CA')};delete c.id;
+      F.forEach(k=>c[k]=$('f_'+k).value.trim());['year','price','km'].forEach(k=>c[k]=c[k]===''?'':Number(c[k]));
+      c.features=$('f_features').value.split(/[،,]/).map(x=>x.trim()).filter(Boolean);c.featured=$('f_featured').checked;
+      c.photos=photos.map(p=>p.url);c.photoIds=photos.map(p=>p.id||'');
+      toast('جاري الحفظ…',0);await db.doc('cars/'+id).set(c);
+      const keep=new Set(c.photoIds);(old.photoIds||[]).forEach(x=>{if(x&&!keep.has(x))assets.delete(x).catch(()=>{})});
+      clear();toast('تم حفظ السيارة ✓');
+    }catch(err){toast('لم يتم الحفظ: '+(err?.message||err),8000)}
+    busy=false;$('fsave').disabled=false;
+  };
+  $('alist').onclick=async e=>{
+    const b=e.target.closest('button');if(!b||busy)return;const c=cars.find(x=>x.id===b.dataset.id);if(!c)return;
+    if(b.dataset.a==='edit')return editCar(c);
+    if(demo)return toast('هذه سيارة تجريبية وستختفي تلقائياً بعد إضافة أول سيارة');
+    if(b.dataset.a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='اضغط مرة ثانية للتأكيد';setTimeout(()=>{b.dataset.sure='';b.textContent='حذف'},4000);return}
+      busy=true;try{await db.doc('cars/'+c.id).delete();(c.photoIds||[]).forEach(x=>x&&assets.delete(x).catch(()=>{}));toast('تم الحذف ✓')}catch(err){toast('لم يتم الحذف: '+(err?.message||err))}busy=false;return}
+    if(b.dataset.a==='sold'){busy=true;try{await db.doc('cars/'+c.id).update({status:c.status==='sold'?'available':'sold'});toast('تم ✓')}catch(err){toast('خطأ: '+(err?.message||err))}busy=false}
+  };
+  $('ssave').onclick=async()=>{
+    const v={name:$('s_name').value.trim(),phone:$('s_phone').value.trim(),phone2:$('s_phone2').value.trim(),whatsapp:$('s_wa').value.replace(/\D/g,''),facebook:$('s_fb').value.trim(),address:$('s_addr').value.trim(),tagline:$('s_tag').value.trim()};
+    try{await db.doc('settings/site').set(v);toast('تم الحفظ ✓')}catch(err){toast('خطأ: '+(err?.message||err))}
+  };
+  adminList();fillSiteForm();
+}
+function fillSiteForm(){if(!canEdit)return;const m={s_name:'name',s_phone:'phone',s_phone2:'phone2',s_wa:'whatsapp',s_fb:'facebook',s_addr:'address',s_tag:'tagline'};for(const k in m)if(document.activeElement!==$(k))$(k).value=site[m[k]]||''}
+function adminList(){
+  if(!canEdit)return;
+  const l=[...cars].sort((a,b)=>String(b.date).localeCompare(a.date));
+  $('acnt').textContent=demo?'(تجريبية: ستختفي بعد إضافة أول سيارة)':cars.filter(c=>c.status!=='sold').length+' متوفرة من '+cars.length;
+  $('alist').innerHTML=l.map(c=>`<div class="ait"><img src="${img(c)}" alt=""><div><b>${esc(title(c))}</b><br><small>${esc(priceTxt(c))} · ${c.status==='sold'?'مباعة':'متوفرة'}${c.featured?' · مميزة':''}</small></div>
+  <div class="acts" style="margin:0"><button class="btn ghost" data-a="edit" data-id="${esc(c.id)}">تعديل</button><button class="btn ghost" data-a="sold" data-id="${esc(c.id)}">${c.status==='sold'?'إرجاع متوفرة':'تم البيع'}</button><button class="btn ghost" data-a="del" data-id="${esc(c.id)}">حذف</button></div></div>`).join('')||'<p class="note">لا توجد سيارات بعد.</p>';
+}
+
+Promise.all([fetch('data/site.json?'+Date.now()).then(r=>r.json()).catch(()=>({})),fetch('data/cars.json?'+Date.now()).then(r=>r.json())])
+.then(([s,c])=>{
+  site={...site,...s};cars=Array.isArray(c)?c:[];samples=cars;
+  applySite();
+  fillMakes();render();route();initCloud();
+}).catch(()=>{$('carousel').innerHTML='<div class="empty" style="color:#fff">تعذر تحميل السيارات، حدّث الصفحة.</div>';});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#admin input,#admin textarea,#admin select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">
+const desktop=await window.claude?.use?.('desktop');
+const icon=()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  const bg=x.createRadialGradient(128,90,10,128,128,190);bg.addColorStop(0,'#2a2110');bg.addColorStop(1,'#050505');x.fillStyle=bg;x.fillRect(0,0,256,256);
+  const g=x.createLinearGradient(30,40,226,220);g.addColorStop(0,'#f6e3a1');g.addColorStop(.5,'#d4a63a');g.addColorStop(1,'#8a6416');
+  x.strokeStyle=g;x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(26,128);x.bezierCurveTo(60,70,120,52,170,62);x.bezierCurveTo(200,68,222,86,232,104);x.stroke();
+  x.lineWidth=5;x.beginPath();x.moveTo(70,104);x.bezierCurveTo(120,86,170,84,214,100);x.stroke();
+  x.fillStyle=g;x.font='800 92px Cairo, Tahoma, sans-serif';x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText('التامر',128,170);
+  x.fillStyle='#d4a63a';x.font='700 22px Cairo, Tahoma, sans-serif';x.fillText('MOTORS',128,226);return c.toDataURL('image/png')};
+if(desktop?.app){try{await document.fonts?.load('800 92px Cairo')}catch{}desktop.app.dock.setIcon(icon()).catch(()=>{});desktop.window?.setOptions({width:1280,height:860,minWidth:420,minHeight:500}).catch(()=>{});}
+else if(desktop?.install){
+  const b=document.getElementById('instbtn');
+  const offer=st=>{if(st==='opened'||st==='cancelled')return;const open=st==='installed'&&desktop.install.open;
+    if(open||st==='available'){b.hidden=false;b.textContent=open?'🖥 فتح تطبيق المعرض':'🖥 تثبيت على سطح المكتب';b.onclick=()=>desktop.install[open?'open':'request']().then(offer,()=>{})}else b.hidden=true};
+  offer(await desktop.install.state().catch(()=>'unavailable'));
+}
+</script>
+</body>
+</html>
