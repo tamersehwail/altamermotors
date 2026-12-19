@@ -370,5 +370,38 @@
    "images/cmxuuv3iy-giin5x.jpg",
    "images/cmxuuv3iy-yokfze.jpg"
   ]
+ },
+ {
+  "id": "cmxuweq33",
+  "date": "2026-12-19",
+  "make": "كيا",
+  "model": "كونا",
+  "year": 2024,
+  "price": 122000,
+  "km": 25000,
+  "gear": "أوتوماتيك",
+  "fuel": "هايبرد",
+  "engine": "1600",
+  "color": "خمري",
+  "body": "جيب",
+  "owners": "يد أولى",
+  "status": "available",
+  "desc": "2024/2025\nطلاء الشركة الأصلي\nكفالة على البطارية حتى عام 2032",
+  "features": [
+   "فتحة سقف بانوراما"
+  ],
+  "featured": false,
+  "photos": [
+   "images/cmxuweq33-4noyxt.jpg",
+   "images/cmxuweq33-vt36m8.jpg",
+   "images/cmxuweq33-ni4vbh.jpg",
+   "images/cmxuweq33-uaaz1q.jpg",
+   "images/cmxuweq33-ow0huu.jpg",
+   "images/cmxuweq33-dpi0fe.jpg",
+   "images/cmxuweq33-au915m.jpg",
+   "images/cmxuweq33-9f2p35.jpg",
+   "images/cmxuweq33-dtndcr.jpg",
+   "images/cmxuweq33-uw12xe.jpg"
+  ]
  }
 ]
