@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسابات التامر موتورز</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:#0b0b0b;color:#f2efe6;font:17px/1.6 Tahoma,"Noto Sans Arabic",sans-serif;text-align:center}
+img{width:148px;height:148px;border-radius:32px}
+h1{font-size:26px;line-height:1.3;margin:4px 0 0}
+p{margin:0;max-width:34ch;color:#c9c3b3}
+a,button{display:block;width:min(320px,100%);min-height:54px;padding:12px 18px;border-radius:14px;border:1px solid #c9a24a;background:none;color:#f3d792;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.pri{background:#d9b45a;color:#17130a;border-color:#d9b45a}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<img src="icon-512.png" alt="">
+<h1>حسابات التامر موتورز</h1>
+<p id="msg">ثبّت التطبيق على جوالك، وبتلاقي أيقونته على الشاشة الرئيسية.</p>
+<button class="pri" id="inst" hidden>تثبيت التطبيق</button>
+<a id="open" href="https://claude.ai/artifact/W9ANgDy4vSVPvsuRGNR5N6#voice">فتح الأوامر الصوتية</a>
+<a id="full" href="https://claude.ai/artifact/W9ANgDy4vSVPvsuRGNR5N6">فتح البرنامج الكامل</a>
+<script>
+// Launcher only: no accounts data lives here. The program itself opens for its owner alone, after sign-in.
+const $=id=>document.getElementById(id),APP='https://claude.ai/artifact/W9ANgDy4vSVPvsuRGNR5N6';
+const android=/Android/i.test(navigator.userAgent),installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+// On Android name Chrome explicitly, so the Claude app (which has no microphone for pages) does not take the link
+if(android)for(const id of ['open','full']){const u=$(id).href.replace(/^https:\/\//,'');$(id).href='intent://'+u+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+u)+';end'}
+if(installed){
+  $('msg').textContent='جاري فتح البرنامج… إذا ما فتح لحاله، اضغط الزر.';
+  location.replace(APP+(new URLSearchParams(location.search).get('open')==='dashboard'?'#dashboard':'#voice'));
+}else{
+  let ask=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
+  $('inst').onclick=async()=>{if(!ask)return;ask.prompt();const r=await ask.userChoice;ask=null;$('inst').hidden=true;if(r.outcome!=='accepted')$('msg').textContent='ما تم التثبيت. حدّث الصفحة وجرّب مرة ثانية.'};
+  addEventListener('appinstalled',()=>{$('inst').hidden=true;$('msg').textContent='تم التثبيت. افتح «حسابات التامر» من الشاشة الرئيسية.'});
+  setTimeout(()=>{if($('inst').hidden&&!ask&&android)$('msg').textContent='افتح هاي الصفحة من متصفح Chrome، ومن النقاط الثلاث اختار «إضافة إلى الشاشة الرئيسية» ثم «تثبيت».'},4000);
+}
+</script>
+</body>
+</html>
